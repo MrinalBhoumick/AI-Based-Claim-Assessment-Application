@@ -1,0 +1,114 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Vehicle Insurance Claim API",
+    "version": "1.0.0",
+    "description": "API for vehicle insurance claim assessment"
+  },
+  "paths": {
+    "/assess-damage": {
+      "post": {
+        "description": "Assess vehicle damage and calculate repair costs",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "claim_id": {
+                    "type": "string",
+                    "description": "Unique claim identifier"
+                  },
+                  "vehicle_make": {
+                    "type": "string",
+                    "description": "Vehicle manufacturer"
+                  },
+                  "vehicle_model": {
+                    "type": "string",
+                    "description": "Vehicle model"
+                  }
+                },
+                "required": ["claim_id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "claim_id": {
+                      "type": "string",
+                      "description": "Claim identifier"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Assessment status"
+                    },
+                    "total_cost": {
+                      "type": "number",
+                      "description": "Total estimated cost"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/track-claim": {
+      "post": {
+        "description": "Track claim processing status",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "claim_id": {
+                    "type": "string",
+                    "description": "Claim ID to track"
+                  }
+                },
+                "required": ["claim_id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "claim_id": {
+                      "type": "string",
+                      "description": "Claim identifier"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Current status"
+                    },
+                    "current_stage": {
+                      "type": "string",
+                      "description": "Current processing stage"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

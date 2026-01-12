@@ -1,0 +1,106 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Vehicle Insurance Claim Assessment API",
+    "version": "1.0.0",
+    "description": "API for vehicle insurance claim assessment"
+  },
+  "paths": {
+    "/assess-damage": {
+      "post": {
+        "description": "Assess vehicle damage from photos and provide damage assessment with cost estimates",
+        "parameters": [
+          {
+            "name": "claim_id",
+            "in": "query",
+            "description": "Unique claim identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vehicle_make",
+            "in": "query",
+            "description": "Vehicle manufacturer (e.g., Honda, Toyota)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vehicle_model",
+            "in": "query",
+            "description": "Vehicle model (e.g., City, Camry)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful damage assessment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "claim_id": {
+                      "type": "string"
+                    },
+                    "total_cost": {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/track-claim": {
+      "post": {
+        "description": "Track claim status and get processing timeline",
+        "parameters": [
+          {
+            "name": "claim_id",
+            "in": "query",
+            "description": "Claim ID to track",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Claim status retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "claim_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "current_stage": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
